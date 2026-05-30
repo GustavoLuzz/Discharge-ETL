@@ -1,11 +1,16 @@
-FROM eclipse-temurin:21-jdk-alpine
-
-RUN apk add --no-cache git
+FROM maven:3.9.8-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
-RUN git clone https://github.com/Grupo-5-High-Five/discharge-backend.git .
+COPY pom.xml .
+COPY src ./src
 
-CMD java -jar target/discharge-1.0-SNAPSHOT-jar-with-dependencies.jar
+RUN mvn -q -DskipTests package
 
-EXPOSE 5555
+FROM eclipse-temurin:21-jre-alpine
+
+WORKDIR /app
+
+COPY --from=build /app/target/*-jar-with-dependencies.jar /app/discharge.jar
+
+CMD ["java", "-jar", "/app/discharge.jar"]
