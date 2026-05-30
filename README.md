@@ -1,6 +1,9 @@
 # Discharge ETL
 
-Small Java ETL that downloads an Excel spreadsheet from S3, normalizes readings, inserts them into MySQL, and posts a daily summary to Slack.
+Small Java ETL for metallurgy operations that downloads an Excel spreadsheet from S3, normalizes readings, inserts them into MySQL, and posts a daily summary to Slack.
+
+## What this application does
+It receives an Excel report with energy consumption data, cleans and normalizes the readings, and stores them in a MySQL database. That database is later consumed by a REST API to generate insights about energy usage and threshold exceedances for metallurgy companies.
 
 ## How it works
 1. `Main` configures Log4j and starts the flow.
